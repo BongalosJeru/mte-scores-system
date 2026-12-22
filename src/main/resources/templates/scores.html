@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Scores</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #fff5f5; }
+        .navbar { background-color: #b30000 !important; }
+        .table thead { background-color: #b30000; color: white; }
+        .badge-pass { background-color: #28a745; }
+        .badge-fail { background-color: #dc3545; }
+        .table-hover tbody tr:hover { background-color: #ffe6e6; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold text-white" href="/scores">SCORE SYSTEM</a>
+        <div class="d-flex">
+            <a href="/scores/new" class="btn btn-light btn-sm me-2">+ Add Score</a>
+            <a href="/logout" class="btn btn-outline-light btn-sm">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="card shadow p-4">
+        <h3 class="text-danger">STUDENTS SCORES</h3>
+        <input type="text" id="searchInput" class="form-control mb-3" placeholder="Search student or subject...">
+        <table class="table table-striped table-hover">
+            <thead>
+                <tr>
+                    <th>Name</th><th>Reg #</th>
+                    <th>Subject</th><th>Score</th><th>Status</th><th>Date</th><th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="scoreTable" th:each="s : ${scores}">
+                <tr>
+                    <td th:text="${s.studentName}"></td>
+                    <td th:text="${s.registrationNumber}"></td>
+                    <td>
+                        <span th:text="${s.subjectCode}"></span> - 
+                        <span th:text="${s.subjectName}"></span>
+                    </td>
+                    <td th:text="${s.score}"></td>
+                    <td>
+                        <span th:if="${s.score >= 75}" class="badge badge-pass">Passed</span>
+                        <span th:if="${s.score < 75}" class="badge badge-fail">Failed</span>
+                    </td>
+                    <td th:text="${#temporals.format(s.examDate, 'MMM dd, yyyy - hh:mm a')}"></td>
+                    <td>
+                        <a th:href="@{'/scores/edit/' + ${s.id}}" class="btn btn-warning btn-sm">Edit</a>
+                        <a th:href="@{'/scores/delete/' + ${s.id}}" class="btn btn-danger btn-sm ms-1">Delete</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // Simple search filter
+    document.getElementById("searchInput").addEventListener("keyup", function() {
+        let filter = this.value.toLowerCase();
+        document.querySelectorAll("#scoreTable tr").forEach(row => {
+            row.style.display = row.innerText.toLowerCase().includes(filter) ? "" : "none";
+        });
+    });
+</script>
+</body>
+</html>
