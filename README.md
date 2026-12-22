@@ -1,6 +1,6 @@
 # MTE Scoring System
 
-A Spring Boot web application for recording midterm exam scores. Each record includes the student's name, registration number, subject, score and exam date. The score list marks results of 75 or higher as **Passed** and lower scores as **Failed**.
+I built this Spring Boot application to record and track midterm exam scores. Each record includes the student's name, registration number, subject, score and exam date. The score list marks results of 75 or higher as **Passed** and lower scores as **Failed**.
 
 ## What you can do
 
@@ -11,7 +11,7 @@ A Spring Boot web application for recording midterm exam scores. Each record inc
 
 ## About this version
 
-This repository contains the version submitted for the midterm project. The [portfolio screenshots](https://bongalosjeru.github.io/) show a different version with a dashboard, pagination, CSV export and password reset. Those features are absent from this source.
+This version focuses on entering, searching and updating scores. The [screenshots in my portfolio](https://bongalosjeru.github.io/) show a separate version that also includes a dashboard, pagination, CSV export and password reset.
 
 **Local demo only.** Registration grants every new account the admin role, so all registered users can manage all scores. Use fictional data and a test password. The application listens on the local computer only. The database script creates empty tables without student records, user accounts or password hashes.
 
